@@ -405,7 +405,7 @@ addEventListener('hashchange', route);
 try { document.body.className = localStorage.getItem('opaque') || ''; } catch {}
 
 if (!window.firebase) showAuth(win('Erreur', 'Impossible de charger Firebase. Vérifiez votre connexion.'));
-else if (Object.values(firebaseConfig).includes('A_REMPLACER')) showAuth(win('Configuration requise', '<p><b>Le site n’est pas encore relié à votre base de données.</b></p><ol><li>Sur console.firebase.google.com : Paramètres du projet, puis votre application Web.</li><li>Copiez apiKey, authDomain, projectId et appId.</li><li>Collez-les dans <b>firebaseConfig</b>, dans index.html.</li><li>Redéposez le fichier sur Netlify.</li></ol>'));
+else if (Object.values(firebaseConfig).includes('A_REMPLACER')) showAuth(win('Configuration requise', '<p><b>Le site n’est pas encore relié à votre base de données.</b></p><ol><li>Sur console.firebase.google.com : Paramètres du projet, puis votre application Web.</li><li>Copiez apiKey, authDomain, projectId et appId.</li><li>Collez-les dans <b>firebaseConfig</b>, dans index.html.</li><li>Enregistrez puis poussez index.html sur GitHub ; GitHub Pages publiera la mise à jour.</li></ol>'));
 else {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth(); db = firebase.firestore();
