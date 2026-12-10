@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>✦ ETERNALCRAFT SERVER!</title>
+<title>ETERNALCRAFT SERVER!</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:14px "Segoe UI",Tahoma,Verdana,sans-serif;color:#10233c;min-height:100vh;
@@ -64,7 +64,7 @@ input:focus,textarea:focus,select:focus{border-color:#2b95e0;box-shadow:0 0 9px 
 </style>
 </head>
 <body>
-<header><h1>✦ ETERNALCRAFT SERVER!</h1><form id="search" data-f="search" hidden><input name="q" placeholder="Membres, publications, forums" required><button>Rechercher</button></form></header>
+<header><h1>ETERNALCRAFT SERVER!</h1><form id="search" data-f="search" hidden><input name="q" placeholder="Membres, publications, forums" required><button>Rechercher</button></form></header>
 <div id="auth" hidden></div>
 <div id="layout" hidden><nav id="nav"></nav><main id="main"></main></div>
 <div id="toast" role="status" hidden></div>
@@ -201,17 +201,17 @@ function route() {
   pageSubs.forEach(f => f()); pageSubs = []; S.chat = []; S.msgs = []; S.comments = []; S.item = undefined;
   const [page = '', arg] = path();
   let html = '<div id="list"></div>';
-  if (page === '' ) html = win('📝 Quoi de neuf ?', `<form class="col" data-f="post"><textarea name="text" maxlength="2000" placeholder="Votre message" required></textarea>${fileIn('img','Image')}<button>Publier</button></form>`) + html;
-  if (page === 'forums') html = win('🗂️ Forums', `<div class="row"><select id="cat"><option value="">Toutes les catégories</option>${CATS.map(c => `<option>${c}</option>`).join('')}</select><select id="sort"><option value="new">Plus récentes</option><option value="old">Plus anciennes</option></select><input id="filter" placeholder="Chercher une discussion"></div>`) +
+  if (page === '' ) html = win('Quoi de neuf ?', `<form class="col" data-f="post"><textarea name="text" maxlength="2000" placeholder="Votre message" required></textarea>${fileIn('img','Image')}<button>Publier</button></form>`) + html;
+  if (page === 'forums') html = win('Forums', `<div class="row"><select id="cat"><option value="">Toutes les catégories</option>${CATS.map(c => `<option>${c}</option>`).join('')}</select><select id="sort"><option value="new">Plus récentes</option><option value="old">Plus anciennes</option></select><input id="filter" placeholder="Chercher une discussion"></div>`) +
     win('Nouvelle discussion', `<form class="col" data-f="thread"><select name="cat">${CATS.filter(c => admin || c !== 'Annonces').map(c => `<option>${c}</option>`).join('')}</select>${field('title','Titre',100,'required')}<textarea name="text" maxlength="2000" placeholder="Contenu" required></textarea><button>Créer la discussion</button></form>`) + html;
-  if (page === 'amis') html = win('🔎 Trouver un membre', '<input id="filter" placeholder="Pseudo">') + html;
+  if (page === 'amis') html = win('Trouver un membre', '<input id="filter" placeholder="Pseudo">') + html;
   const say = (f, title) => win(title, `<div class="log" id="list"></div><form class="row" data-f="${f}">${field('text','Votre message',300,'required autocomplete="off" style="flex:1"')}<button>Envoyer</button></form>`);
   if (page === 'chat') {
-    html = say('chat','💬 Chat général');
+    html = say('chat','Chat général');
     watch(db.collection('chat').orderBy('t','desc').limit(80), d => S.chat = d.reverse());
   }
   if (page === 'messages' && arg) {
-    html = say('msg','✉️ Conversation privée');
+    html = say('msg','Conversation privée');
     watch(db.collection(`msgs/${pair(arg)}/m`).orderBy('t','desc').limit(100), d => S.msgs = d.reverse());
   }
   if (page === 'fil' && arg) {
@@ -221,7 +221,7 @@ function route() {
   }
   if (page === 'parametres') {
     const u = user(me);
-    html = win('⚙️ Mon profil', `<form class="col" data-f="profile">${field('pseudo','Pseudo',20,`required value="${esc(u.pseudo)}"`)}<textarea name="bio" maxlength="500" placeholder="Description">${esc(u.bio)}</textarea>${fileIn('avatar','Photo de profil')}${fileIn('banner','Bannière')}<button>Enregistrer</button></form>`) +
+    html = win('Mon profil', `<form class="col" data-f="profile">${field('pseudo','Pseudo',20,`required value="${esc(u.pseudo)}"`)}<textarea name="bio" maxlength="500" placeholder="Description">${esc(u.bio)}</textarea>${fileIn('avatar','Photo de profil')}${fileIn('banner','Bannière')}<button>Enregistrer</button></form>`) +
       win('Mot de passe', `<form class="col" data-f="password">${field('old','Mot de passe actuel',100,'type="password" required')}${field('pw','Nouveau mot de passe',100,'type="password" required minlength="6"')}<button>Changer</button></form>`) +
       win('Préférences', `<label><input type="checkbox" id="opaque" ${document.body.className ? 'checked' : ''}> Désactiver la transparence (appareils lents)</label><p>${btn('logout','','Se déconnecter')}</p>`) +
       win('Supprimer mon compte', `<form class="col" data-f="remove"><small>Définitif. Vos commentaires et messages privés restent, sans votre nom.</small>${field('pw','Mot de passe',100,'type="password" required')}<button>Supprimer mon compte</button></form>`);
@@ -235,7 +235,7 @@ function card(x, full) {
   return `<article class="item"><div class="row">${who(x.uid)} <small>${date(x)}${forum ? ', ' + esc(x.cat) : ''}</small></div>
   ${forum ? `<h3><a href="#fil/${esc(x.id)}">${esc(x.title)}</a></h3>` : ''}
   ${forum && !full ? '' : `<div class="txt">${esc(x.text)}</div>${img(x.img,'pic')}`}
-  <div class="row">${btn('like', x.id, (liked ? '💙' : '🤍') + ' ' + x.likes.length)}${full ? '' : `<a href="#fil/${esc(x.id)}">${forum ? 'Voir les réponses' : 'Commenter'}</a>`}${x.uid === me || admin ? btn('del', x.id, 'Supprimer') : ''}</div></article>`;
+  <div class="row">${btn('like', x.id, (liked ? 'Aimé' : "J'aime") + ' ' + x.likes.length)}${full ? '' : `<a href="#fil/${esc(x.id)}">${forum ? 'Voir les réponses' : 'Commenter'}</a>`}${x.uid === me || admin ? btn('del', x.id, 'Supprimer') : ''}</div></article>`;
 }
 const cards = list => list.map(x => card(x)).join('') || empty('Rien ici pour le moment.');
 const line = (x, del) => `<div class="item"><div class="row">${who(x.uid)} <small>${date(x)}</small>${del ? btn(del, x.id, 'Supprimer') : ''}</div><div class="txt">${esc(x.text)}</div></div>`;
@@ -254,15 +254,15 @@ function render() {
   if (!me || !S.users) return;
   const [page = '', arg] = path();
   const unread = S.notifs.filter(n => !n.read).length;
-  document.title = (unread ? `(${unread}) ` : '') + '✦ ETERNALCRAFT SERVER!';
-  $('#nav').innerHTML = [['','🏠 Accueil'],['forums','🗂️ Forums'],['amis','👥 Amis'],['messages','✉️ Messages'],['chat','💬 Chat général'],['notifs','🔔 Notifications'],['profil/'+me,'👤 Mon profil'],['parametres','⚙️ Paramètres']]
+  document.title = (unread ? `(${unread}) ` : '') + 'ETERNALCRAFT SERVER!';
+  $('#nav').innerHTML = [['','Accueil'],['forums','Forums'],['amis','Amis'],['messages','Messages'],['chat','Chat général'],['notifs','Notifications'],['profil/'+me,'Mon profil'],['parametres','Paramètres']]
     .map(([h,l]) => `<a href="#${h}" class="${h.split('/')[0] === page ? 'on' : ''}">${l}${h === 'notifs' && unread ? ` <span class="badge">${unread}</span>` : ''}</a>`).join('');
   const list = $('#list'); if (!list) return;
   const q = ($('#filter')?.value || arg || '').toLowerCase();
   const found = () => Object.keys(S.users).filter(id => id !== me && user(id).pseudo.toLowerCase().includes(q)).slice(0, 30);
   const match = x => (x.title + ' ' + x.text).toLowerCase().includes(q);
   let h = '';
-  if (page === '') h = win('📰 Fil d’actualité', cards(S.items.filter(x => x.type === 'post')));
+  if (page === '') h = win('Fil d’actualité', cards(S.items.filter(x => x.type === 'post')));
   if (page === 'forums') {
     const l = S.items.filter(x => x.type === 'forum' && (!$('#cat').value || x.cat === $('#cat').value) && match(x));
     if ($('#sort').value === 'old') l.reverse();
@@ -282,12 +282,12 @@ function render() {
     h = win(esc(u.pseudo), `<div class="ban" id="ban"></div><div class="row">${avatar(arg,'big')}<b>${esc(u.pseudo)}</b></div><div class="txt">${esc(u.bio || 'Pas encore de description.')}</div><small>Membre depuis le ${date(u)}</small>${person(arg)}`) +
       (arg === me ? win('Mes amis', people(friendIds())) : '') + win('Publications', cards(S.items.filter(x => x.uid === arg)));
   }
-  if (page === 'messages' && !arg) h = win('✉️ Mes conversations', friendIds().map(id => `<div class="item row">${who(id)} <a href="#messages/${esc(id)}">Ouvrir la conversation</a></div>`).join('') || empty('Ajoutez des amis pour leur écrire.'));
+  if (page === 'messages' && !arg) h = win('Mes conversations', friendIds().map(id => `<div class="item row">${who(id)} <a href="#messages/${esc(id)}">Ouvrir la conversation</a></div>`).join('') || empty('Ajoutez des amis pour leur écrire.'));
   if (page === 'messages' && arg) h = `<div class="row">Avec ${who(arg)}</div>` + (S.msgs.map(m => line(m)).join('') || empty('Aucun message.'));
   if (page === 'chat') h = S.chat.map(m => line(m, (m.uid === me || admin) && 'delchat')).join('') || empty('Le salon est calme.');
   if (page === 'notifs') {
     const text = {friend:'vous a envoyé une demande d’ami', accept:'a accepté votre demande', msg:'vous a envoyé un message', comment:'a commenté votre publication', like:'a aimé votre publication'};
-    h = win('🔔 Notifications', (S.notifs.length ? btn('clear','','Tout effacer') : empty('Aucune notification.')) +
+    h = win('Notifications', (S.notifs.length ? btn('clear','','Tout effacer') : empty('Aucune notification.')) +
       S.notifs.map(n => `<div class="item row">${who(n.from)} ${text[n.type] || ''} <small>${date(n)}</small>${btn('open', n.id, n.read ? 'Revoir' : '<b>Voir</b>')}</div>`).join(''));
   }
   const end = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
